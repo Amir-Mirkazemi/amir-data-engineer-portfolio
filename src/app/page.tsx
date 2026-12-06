@@ -192,11 +192,14 @@ export default function Home() {
         </div>
         <div className="aboutBody">
           <p>
-            I build production Airflow and Snowflake pipelines for Risk and Marketing teams at
-            Credit One Bank. My focus is practical: faster feed setup, reliable releases, and data
-            quality checks that catch problems before reporting teams do. Outside work, I built
-            Shotcast, a soccer data platform with a tested DuckDB warehouse, nightly ingestion,
-            and openly evaluated forecasts. I am also pursuing an M.S. in Data Science at UC San Diego.
+            I build data systems that are easier to configure, test, and maintain. At Credit One
+            Bank, my work spans metadata-driven automation, legacy pipeline migrations, and
+            validation checks that catch issues before they reach reporting teams.
+          </p>
+          <p>
+            Outside work, I built Shotcast to bring my interest in soccer together with data
+            engineering: nightly ingestion, a tested DuckDB warehouse, and player-level analytics
+            and forecasts. I&apos;m also pursuing an M.S. in Data Science at UC San Diego.
           </p>
           <div className="aboutCards" aria-label="Amir contact details">
             {aboutCards.map((item) => (
