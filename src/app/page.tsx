@@ -137,10 +137,6 @@ export default function Home() {
   return (
     <main>
       <header className="siteHeader" id="top">
-        <a className="brand" href="#top" aria-label="Amir Mirkazemi home">
-          <span>AM</span>
-          <strong>Amir Mirkazemi</strong>
-        </a>
         <nav className="navLinks" aria-label="Primary navigation">
           <a href="#about">About</a>
           <a href="#work">Work</a>
@@ -228,7 +224,12 @@ export default function Home() {
               </div>
               <div>
                 <p className="stack">{job.stack}</p>
-                <p>{job.summary}</p>
+                {job.role === "Data Analyst" ? (
+                  <ul className="experienceHighlights analystHighlights">
+                    <li><strong>SQL validation</strong>Validated about 120 claims daily with SQL</li>
+                    <li><strong>Excel reporting</strong>and automated recurring Excel reporting workflows, reducing report preparation from about an hour to under 15 minutes.</li>
+                  </ul>
+                ) : <p>{job.summary}</p>}
                 {job.highlights.length > 0 && (
                   <ul className="experienceHighlights">
                     {job.highlights.map((highlight, index) => (
@@ -270,20 +271,27 @@ export default function Home() {
         </article>
         <div className="projectGrid">
           {projects.filter((project) => project.title === "Weather ETL Pipeline").map((project) => (
-            <article className="project" key={project.title}>
-              <div className="projectVisual">
+            <article className="featuredProject weatherProject" key={project.title}>
+              <div className="featuredProjectImage weatherImage">
                 <img src={project.image} alt={project.imageAlt} />
               </div>
-              <p>{project.meta}</p>
+              <div className="featuredProjectCopy">
+              <p className="eyebrow">Independent project / Weather data</p>
               <h3>{project.title}</h3>
-              <span>{project.detail}</span>
+              <p className="projectLead">Live weather. Structured data.</p>
+              <p>{project.detail}</p>
+              <dl className="projectFacts">
+                <div><dt>Hourly</dt><dd>scheduled runs</dd></div>
+                <div><dt>7</dt><dd>rotating countries</dd></div>
+                <div><dt>SQLite</dt><dd>typed storage</dd></div>
+              </dl>
+              <p className="projectTools">Python / GitHub Actions / SQLite / Open-Meteo API</p>
               <div className="projectActions">
-                <a href={project.href} rel="noreferrer" target="_blank">
-                  {project.linkLabel}
+                <a className="liveProjectLink" href={project.href} rel="noreferrer" target="_blank">
+                  GitHub repository
                 </a>
-                {"liveHref" in project && project.liveHref && (
-                  <a href={project.liveHref} rel="noreferrer" target="_blank">Live site</a>
-                )}
+                <a href={`${project.href}/actions/workflows/hourly_etl.yml`} rel="noreferrer" target="_blank">Pipeline runs</a>
+              </div>
               </div>
             </article>
           ))}
@@ -296,13 +304,11 @@ export default function Home() {
         <div className="productionList">
           {projects.filter((project) => project.href === "#work").map((project) => (
             <article className="productionItem" key={project.title}>
-              <figure className="productionFigure">
-                <div className="productionVisual"><img
-                  src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/airflow-official-graph.png" : "/portfolio-images/snowflake-official-architecture.png"}
-                  alt={project.title === "Metadata Generator Airflow DAG" ? "Public Apache Airflow documentation screenshot showing real task dependencies in DAG Graph View" : "Official Snowflake architecture image showing cloud services, compute warehouses, and database storage"}
-                /></div>
-                <figcaption><a href={project.title === "Metadata Generator Airflow DAG" ? "https://airflow.apache.org/docs/apache-airflow/stable/ui.html" : "https://docs.snowflake.com/en/user-guide/intro-key-concepts"} target="_blank" rel="noreferrer">{project.title === "Metadata Generator Airflow DAG" ? "Apache Airflow / Public UI example" : "Snowflake / Official architecture"}</a><span>Reference visual, not an internal system</span></figcaption>
-              </figure>
+              <div className={`productionBrandVisual ${project.title === "Metadata Generator Airflow DAG" ? "airflowCover" : "snowflakeCover"}`}>
+                <img src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/brand-airflow.svg" : "/portfolio-images/brand-snowflake.svg"} alt="" />
+                <span>{project.title === "Metadata Generator Airflow DAG" ? "Apache Airflow" : "Snowflake"}</span>
+                <small>{project.title === "Metadata Generator Airflow DAG" ? "Metadata automation" : "Schema migration"}</small>
+              </div>
               <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
               <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
             </article>
