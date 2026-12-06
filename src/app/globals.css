@@ -129,7 +129,8 @@ h1 > span { display:block; }
 .metadataSheet span { font:10px Consolas,monospace; padding:4px 0; border-bottom:1px solid #dce8e9; text-align:left; }
 .metadataSheet span:last-child { border:0; }
 .dagPreview,.warehousePreview { flex-direction:column; gap:4px; }
-.dagPreview img { width:32px; height:32px; }
+.dagPreview { position:relative; }
+.dagPreview img { position:absolute; bottom:calc(50% + 20px); width:32px; height:32px; }
 .dagPreview svg { width:90px; height:38px; }
 .legacyPair { flex-direction:column; gap:6px; }
 .legacyPair span { display:grid; place-items:center; height:30px; width:86px; background:white; border:1px solid #b8cbdc; border-radius:3px; font:13px Consolas,monospace; }
