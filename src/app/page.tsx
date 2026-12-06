@@ -1,6 +1,6 @@
 const metrics = [
   { value: "15+", label: "legacy jobs migrated to Snowflake" },
-  { value: "50 → 5 min", label: "new-feed setup with metadata tooling" },
+  { value: "50 → 5", label: "minutes to configure a new feed" },
   { value: "15,700+", label: "matches ingested by Shotcast" },
 ];
 
@@ -126,32 +126,11 @@ const notes = [
   },
 ];
 
-const skills = [
-  "Python",
-  "SQL",
-  "Snowflake",
-  "Apache Airflow",
-  "PySpark",
-  "Trino",
-  "Kubernetes",
-  "Great Expectations",
-  "Oracle",
-  "SQL Server",
-  "PostgreSQL",
-  "MySQL",
-  "GitLab",
-  "AWS",
-  "Excel",
-  "Tableau",
-  "dbt",
-  "DuckDB",
-  "Pydantic",
-  "Pandas / NumPy",
-  "MinIO",
-  "SSIS",
-  "GitHub Actions",
-  "AWS S3",
-  "Jira",
+const skillGroups = [
+  { label: "Build & orchestrate", tools: "Python, SQL, Apache Airflow, PySpark, dbt, SSIS, Pandas, NumPy" },
+  { label: "Store & query", tools: "Snowflake, DuckDB, PostgreSQL, Trino, Oracle, SQL Server, MySQL" },
+  { label: "Validate & deploy", tools: "Great Expectations, Pydantic, GitHub Actions, GitLab, Kubernetes" },
+  { label: "Cloud & reporting", tools: "AWS S3, MinIO, AWS Cloud Foundations, Tableau, Excel, Jira" },
 ];
 
 export default function Home() {
@@ -173,8 +152,10 @@ export default function Home() {
 
       <section className="hero">
         <div className="heroCopy">
-          <p className="eyebrow">Data Engineer Portfolio</p>
+          <p className="eyebrow">Data engineer / UC San Diego M.S. candidate</p>
           <h1>Amir Mirkazemi</h1>
+          <p className="heroSummary">Reliable pipelines.<br />Data people can build on.</p>
+          <p className="heroDescription">Production data engineering at Credit One Bank. Building tested pipelines, useful tools, and Shotcast.</p>
           <div className="heroActions" aria-label="Primary actions">
             <a className="primaryAction" href="mailto:amirkazemi@ucsd.edu">
               Email me
@@ -188,38 +169,12 @@ export default function Home() {
           </div>
         </div>
 
-        <aside className="dashboardPanel" aria-label="Data engineering dashboard">
-          <div className="dashboardTop">
-            <div>
-              <span className="statusDot" />
-              Data engineering workspace
-            </div>
-            <strong>Production-ready</strong>
-          </div>
-          <div className="dashboardGrid">
-            <div className="dashboardCard featuredCard">
-              <span>Automation</span>
-              <strong>Metadata generator DAG</strong>
-              <p>Turns feed inputs, column definitions, identifiers, and regex into pipeline metadata SQL.</p>
-            </div>
-            <div className="dashboardCard">
-              <span>Warehouse</span>
-              <strong>15+ legacy jobs migrated</strong>
-              <p>SAS and SSIS workloads rebuilt for Risk and Marketing in Snowflake.</p>
-            </div>
-            <div className="dashboardCard">
-              <span>Quality</span>
-              <strong>Great Expectations</strong>
-              <p>Column, delimiter, and datatype checks before downstream tables.</p>
-            </div>
-          </div>
-          <div className="queryPreview" aria-label="SQL validation preview">
-            <span>metadata_load.sql</span>
-            <code>
-              insert into pipeline_metadata select feed_name, column_name, target_type from generated_specs;
-            </code>
-          </div>
-        </aside>
+        <div className="pipelineRail" aria-label="Shotcast data pipeline">
+          <span><small>Source</small>ESPN match data</span>
+          <span><small>Validate</small>Pydantic contracts</span>
+          <span><small>Transform</small>dbt + DuckDB</span>
+          <a href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer"><small>Publish</small>Shotcast</a>
+        </div>
       </section>
 
       <section className="metricBand" aria-label="Portfolio highlights">
@@ -295,12 +250,12 @@ export default function Home() {
         </div>
         <article className="featuredProject">
           <a className="featuredProjectImage" href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer" aria-label="Explore Shotcast live site">
-            <img src="/portfolio-images/project-shotcast.jpg" alt="Shotcast's actual soccer shot map, plotting player shots on the pitch" />
+            <img src="/portfolio-images/shotcast-product.jpg" alt="Shotcast's live interface with player shot maps, match coverage, and soccer analytics" />
           </a>
           <div className="featuredProjectCopy">
-            <p className="eyebrow">Independent project / Live platform</p>
+            <p className="eyebrow">Featured project / Soccer analytics</p>
             <h3>Shotcast</h3>
-            <p className="projectLead">From match data to a tested warehouse and a public soccer analytics platform.</p>
+            <p className="projectLead">The pipeline behind every shot.</p>
             <p>Nightly ESPN ingestion into S3, Pydantic contracts that quarantine invalid records, and a dbt-tested DuckDB warehouse. Player shot maps and forecasts come with public data-health reporting and documented model limitations.</p>
             <dl className="projectFacts">
               <div><dt>15,700+</dt><dd>matches ingested</dd></div>
@@ -358,7 +313,7 @@ export default function Home() {
               <div className="noteVisual">
                 <img src={note.image} alt={note.imageAlt} />
               </div>
-              <span>Read</span>
+              <span>External reference</span>
               <h3>{note.title}</h3>
               <p>{note.detail}</p>
             </a>
@@ -371,8 +326,8 @@ export default function Home() {
           <h2>Technical stack</h2>
         </div>
         <div className="skillGrid">
-          {skills.map((skill) => (
-            <span key={skill}>{skill}</span>
+          {skillGroups.map((group) => (
+            <div className="skillGroup" key={group.label}><h3>{group.label}</h3><p>{group.tools}</p></div>
           ))}
         </div>
       </section>
@@ -388,7 +343,8 @@ export default function Home() {
             <div>
               <h3>University of California, San Diego</h3>
               <p>Master of Science in Data Science</p>
-              <span>Expected Apr 2027 / GPA 4.0 / Halicioglu Data Science Scholarship</span>
+              <div className="schoolMeta"><span>Expected Apr 2027</span><span>GPA 4.0</span></div>
+              <span>Halicioglu Data Science Scholarship</span>
             </div>
           </article>
           <article className="educationCard">
@@ -396,7 +352,9 @@ export default function Home() {
             <div>
               <h3>Arizona State University, Polytechnic</h3>
               <p>BS Information Technology</p>
-              <span>Completed Aug 2025 / GPA 4.0 / New American Scholarship for Academic Excellence / Dean's List (6 semesters)</span>
+              <div className="schoolMeta"><span>Completed Aug 2025</span><span>GPA 4.0</span></div>
+              <span>New American Scholarship for Academic Excellence</span>
+              <span>Dean&apos;s List, 6 semesters</span>
             </div>
           </article>
         </div>
@@ -404,6 +362,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
+        <p>Amir Mirkazemi <span>Data engineer</span></p>
         <a href="#top">Back to top</a>
       </footer>
     </main>
