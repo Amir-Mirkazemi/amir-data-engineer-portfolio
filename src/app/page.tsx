@@ -153,7 +153,7 @@ export default function Home() {
       <section className="hero">
         <div className="heroCopy">
           <p className="eyebrow">Data engineer / UC San Diego M.S. candidate</p>
-          <h1>Amir Mirkazemi</h1>
+          <h1>Amir <span>Mirkazemi</span></h1>
           <p className="heroSummary">Reliable pipelines.<br />Data people can build on.</p>
           <p className="heroDescription">Production data engineering at Credit One Bank. Building tested pipelines, useful tools, and Shotcast.</p>
           <div className="heroActions" aria-label="Primary actions">
@@ -256,7 +256,7 @@ export default function Home() {
             <p className="eyebrow">Featured project / Soccer analytics</p>
             <h3>Shotcast</h3>
             <p className="projectLead">The pipeline behind every shot.</p>
-            <p>Nightly ESPN ingestion into S3, Pydantic contracts that quarantine invalid records, and a dbt-tested DuckDB warehouse. Player shot maps and forecasts come with public data-health reporting and documented model limitations.</p>
+            <p>Nightly ingestion into S3. Pydantic data contracts. A dbt-tested DuckDB warehouse, powering player shot maps and forecasts with public data-health reporting.</p>
             <dl className="projectFacts">
               <div><dt>15,700+</dt><dd>matches ingested</dd></div>
               <div><dt>11</dt><dd>competitions</dd></div>
