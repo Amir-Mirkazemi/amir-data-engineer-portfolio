@@ -37,10 +37,10 @@ const experience = [
     summary:
       "Building production Airflow and Snowflake pipelines for Risk and Marketing teams.",
     highlights: [
-      "Built a metadata-generator DAG that turns CSV or Excel inputs into PostgreSQL IDs, file-pattern regex, and Great Expectations checks. Cut new-feed setup from about 50 to 5 minutes; the team has created 10+ jobs with it.",
-      "Released 12 Risk business-file feeds through MinIO, AWS S3, validation, and Snowflake, with business sign-off before production.",
-      "Migrated 15+ legacy SAS and SSIS jobs to Airflow and Snowflake, rebuilt SQL views and source-to-target mappings, and wrote the developer onboarding guide.",
-      "Added file-structure, delimiter, and datatype checks across files with 3 to 83 columns. Resolved production failures across PySpark, Kubernetes, Trino, and Snowflake, including a recurring date-parsing defect that required manual reruns.",
+      "Metadata-generator DAG converts CSV and Excel inputs into IDs, regex, and validation checks. Used by the team to build 10+ jobs.",
+      "Risk feeds released through MinIO, AWS S3, validation, and Snowflake with business sign-off.",
+      "SAS and SSIS jobs rebuilt in Airflow and Snowflake, including SQL views, target mappings, and an onboarding guide.",
+      "File-structure and datatype checks catch malformed inputs. Fixed a recurring date-parsing defect at the source, ending manual reruns.",
     ],
   },
   {
@@ -278,7 +278,9 @@ export default function Home() {
                 <p>{job.summary}</p>
                 {job.highlights.length > 0 && (
                   <ul className="experienceHighlights">
-                    {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    {job.highlights.map((highlight, index) => (
+                      <li key={highlight}><strong>{["50 to 5 minutes", "12 production feeds", "15+ jobs migrated", "Quality at every zone"][index]}</strong>{highlight}</li>
+                    ))}
                   </ul>
                 )}
               </div>
@@ -289,10 +291,31 @@ export default function Home() {
 
       <section className="section projects" id="projects">
         <div className="sectionHeader">
-          <h2>Projects</h2>
+          <h2>Selected projects</h2>
         </div>
+        <article className="featuredProject">
+          <a className="featuredProjectImage" href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer" aria-label="Explore Shotcast live site">
+            <img src="/portfolio-images/project-shotcast.jpg" alt="Shotcast's actual soccer shot map, plotting player shots on the pitch" />
+          </a>
+          <div className="featuredProjectCopy">
+            <p className="eyebrow">Independent project / Live platform</p>
+            <h3>Shotcast</h3>
+            <p className="projectLead">From match data to a tested warehouse and a public soccer analytics platform.</p>
+            <p>Nightly ESPN ingestion into S3, Pydantic contracts that quarantine invalid records, and a dbt-tested DuckDB warehouse. Player shot maps and forecasts come with public data-health reporting and documented model limitations.</p>
+            <dl className="projectFacts">
+              <div><dt>15,700+</dt><dd>matches ingested</dd></div>
+              <div><dt>11</dt><dd>competitions</dd></div>
+              <div><dt>180+</dt><dd>pytest tests</dd></div>
+            </dl>
+            <p className="projectTools">Python / dbt / DuckDB / Pydantic / AWS S3 / GitHub Actions</p>
+            <div className="projectActions">
+              <a className="liveProjectLink" href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer">Explore live site</a>
+              <a href="https://github.com/Amir-Mirkazemi/shotcast" target="_blank" rel="noreferrer">GitHub repository</a>
+            </div>
+          </div>
+        </article>
         <div className="projectGrid">
-          {projects.map((project) => (
+          {projects.filter((project) => project.title === "Weather ETL Pipeline").map((project) => (
             <article className="project" key={project.title}>
               <div className="projectVisual">
                 <img src={project.image} alt={project.imageAlt} />
@@ -308,6 +331,18 @@ export default function Home() {
                   <a href={project.liveHref} rel="noreferrer" target="_blank">Live site</a>
                 )}
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section productionSection" aria-labelledby="production-title">
+        <div className="sectionHeader"><h2 id="production-title">Production highlights</h2></div>
+        <div className="productionList">
+          {projects.filter((project) => project.href === "#work").map((project) => (
+            <article className="productionItem" key={project.title}>
+              <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
+              <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
             </article>
           ))}
         </div>
