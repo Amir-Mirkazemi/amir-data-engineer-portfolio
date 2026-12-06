@@ -304,11 +304,29 @@ export default function Home() {
         <div className="productionList">
           {projects.filter((project) => project.href === "#work").map((project) => (
             <article className="productionItem" key={project.title}>
-              <div className={`productionBrandVisual ${project.title === "Metadata Generator Airflow DAG" ? "airflowCover" : "snowflakeCover"}`}>
-                <img src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/brand-airflow.svg" : "/portfolio-images/brand-snowflake.svg"} alt="" />
-                <span>{project.title === "Metadata Generator Airflow DAG" ? "Apache Airflow" : "Snowflake"}</span>
-                <small>{project.title === "Metadata Generator Airflow DAG" ? "Metadata automation" : "Schema migration"}</small>
-              </div>
+              {project.title === "Metadata Generator Airflow DAG" ? (
+                <div className="workflowVisual metadataFlow" role="img" aria-label="CSV and Excel inputs become feed metadata, which is used to generate an Airflow DAG">
+                  <div className="workflowHeading">Metadata-driven DAG generation</div>
+                  <div className="workflowStages">
+                    <div className="workflowStage"><div className="filePair"><span>CSV</span><span>XLSX</span></div><strong>CSV / Excel</strong><small>Input files</small></div>
+                    <span className="workflowArrow" aria-hidden="true">→</span>
+                    <div className="workflowStage"><div className="metadataSheet"><span>feed</span><span>columns</span><span>rules</span></div><strong>Feed metadata</strong><small>Configuration</small></div>
+                    <span className="workflowArrow" aria-hidden="true">→</span>
+                    <div className="workflowStage"><div className="dagPreview"><img src="/portfolio-images/brand-airflow.svg" alt="" /><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M12 21H35L50 8H85M35 21L50 34H85" fill="none" stroke="currentColor" strokeWidth="2"/><g fill="currentColor"><rect x="5" y="15" width="13" height="12" rx="2"/><rect x="48" y="2" width="13" height="12" rx="2"/><rect x="48" y="28" width="13" height="12" rx="2"/><rect x="80" y="2" width="13" height="12" rx="2"/><rect x="80" y="28" width="13" height="12" rx="2"/></g></svg></div><strong>Airflow DAG</strong><small>Generated workflow</small></div>
+                  </div>
+                </div>
+              ) : (
+                <div className="workflowVisual migrationFlow" role="img" aria-label="Legacy SAS and SSIS jobs migrate into Airflow workflows that load a Snowflake table">
+                  <div className="workflowHeading">Legacy jobs to Snowflake tables</div>
+                  <div className="workflowStages">
+                    <div className="workflowStage"><div className="legacyPair"><span>SAS</span><span>SSIS</span></div><strong>SAS / SSIS</strong><small>Legacy jobs</small></div>
+                    <span className="workflowArrow" aria-hidden="true">→</span>
+                    <div className="workflowStage"><div className="workflowIcon"><img src="/portfolio-images/brand-airflow.svg" alt="" /></div><strong>Airflow</strong><small>Automated DAGs</small></div>
+                    <span className="workflowArrow" aria-hidden="true">→</span>
+                    <div className="workflowStage"><div className="warehousePreview"><img src="/portfolio-images/brand-snowflake.svg" alt="" /><div className="tablePreview"><i/><i/><i/><i/><i/><i/></div></div><strong>Snowflake table</strong><small>Loaded data</small></div>
+                  </div>
+                </div>
+              )}
               <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
               <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
             </article>

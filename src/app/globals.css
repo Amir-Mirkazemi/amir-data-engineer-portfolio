@@ -68,8 +68,7 @@ h1 > span { display:block; }
 .experienceHighlights li { color:var(--muted); font-size:14px; line-height:1.65; border-top:1px solid var(--line); padding-top:14px; }
 .experienceHighlights strong { display:block; color:var(--ink); font-weight:600; font-size:16px; margin-bottom:7px; }
 .analystHighlights { margin-top:18px; }
-.analystHighlights li { padding-left:16px; position:relative; }
-.analystHighlights li::before { content:'\2022'; position:absolute; left:0; top:15px; color:var(--green); }
+.analystHighlights li { padding-left:0; }
 .workShowcase { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:stretch; }
 .workShowcase .projectLead { min-height:58px; }
 .workShowcase .featuredProjectCopy > p:nth-of-type(3) { min-height:102px; }
@@ -114,6 +113,30 @@ h1 > span { display:block; }
 .productionBrandVisual small { margin-top:12px; font:12px 'SFMono-Regular',Consolas,monospace; text-transform:uppercase; }
 .airflowCover { background:#edf7f7; color:#143e46; }
 .snowflakeCover { background:#e9f5ff; color:#125f87; }
+.workflowVisual { aspect-ratio:1.6; margin-bottom:24px; padding:28px 22px; display:flex; flex-direction:column; justify-content:center; gap:36px; border:1px solid #cddde5; overflow:hidden; }
+.metadataFlow { background:#edf7f7; color:#143e46; }
+.migrationFlow { background:#e9f5ff; color:#125f87; }
+.workflowHeading { font-size:18px; font-weight:600; text-align:center; line-height:1.3; }
+.workflowStages { display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); align-items:center; gap:4px; }
+.workflowStage { min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.workflowStage > strong { font-size:14px; margin-top:18px; line-height:1.3; white-space:nowrap; }
+.workflowStage > small { font-size:11px; margin-top:6px; line-height:1.4; }
+.workflowArrow { align-self:start; margin-top:24px; font-size:26px; color:#258b9b; }
+.filePair,.legacyPair,.metadataSheet,.dagPreview,.workflowIcon,.warehousePreview { width:100%; max-width:116px; height:72px; display:flex; align-items:center; justify-content:center; gap:6px; }
+.filePair > span { display:grid; place-items:center; width:44px; height:58px; background:white; border:1px solid #a9c4c8; border-top:4px solid #479782; border-radius:3px; font:11px Consolas,monospace; }
+.filePair > span:last-child { transform:translateY(8px); color:#217346; border-top-color:#217346; }
+.metadataSheet { flex-direction:column; gap:0; padding:5px 10px; border:1px solid #a9c4c8; background:#fff; border-radius:4px; align-items:stretch; }
+.metadataSheet span { font:10px Consolas,monospace; padding:4px 0; border-bottom:1px solid #dce8e9; text-align:left; }
+.metadataSheet span:last-child { border:0; }
+.dagPreview,.warehousePreview { flex-direction:column; gap:4px; }
+.dagPreview img { width:32px; height:32px; }
+.dagPreview svg { width:90px; height:38px; }
+.legacyPair { flex-direction:column; gap:6px; }
+.legacyPair span { display:grid; place-items:center; height:30px; width:86px; background:white; border:1px solid #b8cbdc; border-radius:3px; font:13px Consolas,monospace; }
+.workflowIcon img { height:64px; width:64px; }
+.warehousePreview img { height:34px; width:34px; }
+.tablePreview { display:grid; grid-template-columns:repeat(3,1fr); width:72px; height:30px; gap:2px; padding:3px; border:1px solid #82b7d7; background:white; }
+.tablePreview i { background:#b7ddf4; }
 .weatherImage img { object-fit:cover; }
 .productionItem h3 { font-size:21px; line-height:1.3; margin:0 0 16px; }
 .productionItem p { font-size:15px; }
@@ -188,6 +211,13 @@ h1 > span { display:block; }
   .workShowcase .projectLead,.workShowcase .featuredProjectCopy > p:nth-of-type(3),.workShowcase .projectTools { min-height:0; }
   .productionBrandVisual img { width:64px; height:64px; margin-bottom:14px; }
   .productionBrandVisual > span { font-size:26px; }
+  .workflowVisual { aspect-ratio:auto; min-height:240px; padding:24px 12px; gap:26px; }
+  .workflowHeading { font-size:16px; }
+  .workflowStages { grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr); gap:2px; }
+  .workflowStage > strong { font-size:11px; }
+  .workflowStage > small { font-size:9px; }
+  .workflowArrow { font-size:21px; }
+  .filePair > span { width:32px; font-size:9px; }
   .aboutBody > p { font-size:16px; }
   .aboutCards { gap:18px; }
   .aboutCard { padding-right:0; }
