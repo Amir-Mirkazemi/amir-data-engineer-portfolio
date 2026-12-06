@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Amir Mirkazemi | Data Engineer",
   description:
-    "Portfolio for Amir Mirkazemi, a data engineer focused on Snowflake ingestion, Airflow DAGs, PySpark, Trino, Kubernetes, and Great Expectations validation.",
+    "Amir Mirkazemi builds production Airflow and Snowflake pipelines and Shotcast, a soccer data platform using Python, dbt, DuckDB, and AWS S3.",
 };
 
 export default function RootLayout({

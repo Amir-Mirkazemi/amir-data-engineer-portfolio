@@ -565,9 +565,13 @@ h1 {
 
 .projectGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+
+.experienceHighlights { padding-left: 20px; color: var(--ink); line-height: 1.65; }
+.experienceHighlights li + li { margin-top: 12px; }
+.certification { margin-top: 20px; color: var(--ink); }
 
 .project {
   display: flex;

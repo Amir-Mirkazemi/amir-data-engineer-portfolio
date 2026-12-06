@@ -11,8 +11,8 @@ This portfolio is designed for data engineering job applications. It highlights 
 ## Featured Sections
 
 - **Data engineering workspace**: Visual summary of Snowflake ingestion, Airflow DAGs, and SQL validation.
-- **Experience**: Data engineering, data analysis, and enterprise IT support roles.
-- **Projects**: Data-focused projects including ETL, database design, and application persistence.
+- **Experience**: Production data engineering at Credit One Bank and data analysis at Advertising Checking Bureau.
+- **Projects**: Shotcast (Python, S3, Pydantic, dbt, DuckDB), Weather ETL, and clearly labeled production work on metadata generation and Snowflake migration.
 - **Engineering references**: Curated resources around Airflow, Snowflake, and analytics engineering.
 - **Technical stack**: Python, SQL, Snowflake, Airflow, databases, AWS, Power BI, Tableau, and GitLab.
 
@@ -21,7 +21,7 @@ This portfolio is designed for data engineering job applications. It highlights 
 - Next.js
 - React
 - TypeScript
-- CSS Modules via global app styling
+- Global CSS
 - Vercel deployment
 
 ## Local Development

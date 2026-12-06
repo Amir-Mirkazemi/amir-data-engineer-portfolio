@@ -1,7 +1,7 @@
 const metrics = [
-  { value: "20+", label: "Snowflake ingestion pipelines" },
-  { value: "~40%", label: "fewer manual validation tickets" },
-  { value: "4.0", label: "UCSD MS Data Science GPA" },
+  { value: "15+", label: "legacy jobs migrated to Snowflake" },
+  { value: "50 → 5 min", label: "new-feed setup with metadata tooling" },
+  { value: "15,700+", label: "matches ingested by Shotcast" },
 ];
 
 const systems = [
@@ -13,6 +13,8 @@ const systems = [
   "Kubernetes",
   "Great Expectations",
   "SQL",
+  "dbt",
+  "DuckDB",
 ];
 
 const aboutCards = [
@@ -33,7 +35,13 @@ const experience = [
     period: "July 2025 - Present",
     stack: "Python, SQL, Airflow, PySpark, Snowflake, Trino, Kubernetes",
     summary:
-      "Building metadata-driven Snowflake ingestion pipelines, Airflow DAG tooling, Great Expectations quality checks, and production fixes across PySpark, Trino, Kubernetes, and schema migration work.",
+      "Building production Airflow and Snowflake pipelines for Risk and Marketing teams.",
+    highlights: [
+      "Built a metadata-generator DAG that turns CSV or Excel inputs into PostgreSQL IDs, file-pattern regex, and Great Expectations checks. Cut new-feed setup from about 50 to 5 minutes; the team has created 10+ jobs with it.",
+      "Released 12 Risk business-file feeds through MinIO, AWS S3, validation, and Snowflake, with business sign-off before production.",
+      "Migrated 15+ legacy SAS and SSIS jobs to Airflow and Snowflake, rebuilt SQL views and source-to-target mappings, and wrote the developer onboarding guide.",
+      "Added file-structure, delimiter, and datatype checks across files with 3 to 83 columns. Resolved production failures across PySpark, Kubernetes, Trino, and Snowflake, including a recurring date-parsing defect that required manual reruns.",
+    ],
   },
   {
     role: "Data Analyst",
@@ -43,10 +51,22 @@ const experience = [
     stack: "SQL, Excel",
     summary:
       "Validated about 120 claims daily with SQL and automated recurring Excel reporting workflows, reducing report preparation from about an hour to under 15 minutes.",
+    highlights: [],
   },
 ];
 
 const projects = [
+  {
+    title: "Shotcast",
+    meta: "Python, DuckDB, dbt, Pydantic, AWS S3, GitHub Actions",
+    detail:
+      "An end-to-end soccer data platform ingesting about 15,700 matches across 11 competitions and 16,400+ players. A Pydantic contract quarantines invalid records; a DuckDB warehouse, 25 dbt tests, 180+ pytest tests, and browser tests support nightly publishing. Shot maps, player stats, and forecasts include public data-health reporting and documented model limitations.",
+    href: "https://github.com/Amir-Mirkazemi/shotcast",
+    linkLabel: "View repository",
+    liveHref: "https://shotcast.amirdata.com",
+    image: "/portfolio-images/project-shotcast.jpg",
+    imageAlt: "Actual Shotcast website showing soccer statistics and shot-data analysis",
+  },
   {
     title: "Weather ETL Pipeline",
     meta: "Python, GitHub Actions, SQLite, API ingestion",
@@ -61,8 +81,8 @@ const projects = [
     title: "Metadata Generator Airflow DAG",
     meta: "Airflow, Python, SQL metadata, Snowflake",
     detail:
-      "A production DAG that turns structured inputs, column definitions, unique identifiers, and file-pattern regex into SQL for pipeline metadata tables.",
-    href: "https://amirdata.com/#work",
+      "Production work at Credit One Bank: turns CSV or Excel inputs into feed metadata, PostgreSQL IDs, regex, and validation checks. Reduced setup from about 50 to 5 minutes and supported 10+ team-built jobs.",
+    href: "#work",
     linkLabel: "View experience",
     image: "/portfolio-images/ref-airflow-dag.svg",
     imageAlt: "Airflow DAG workflow graph for metadata generation",
@@ -71,8 +91,8 @@ const projects = [
     title: "Snowflake Schema Migration",
     meta: "Snowflake, Trino SQL, schema mappings",
     detail:
-      "Migrated 20+ feeds and tables from core- to business-facing Snowflake schemas by rebuilding SQL views, definitions, and target mappings for Marketing reporting.",
-    href: "https://amirdata.com/#work",
+      "Production work at Credit One Bank: migrated 15+ legacy SAS and SSIS jobs into Airflow DAGs loading Snowflake for Risk and Marketing. Rebuilt SQL views and source-to-target mappings for business-facing schemas.",
+    href: "#work",
     linkLabel: "View experience",
     image: "/portfolio-images/ref-snowflake.jpg",
     imageAlt: "Global data network visual for Snowflake schema migration",
@@ -123,6 +143,15 @@ const skills = [
   "AWS",
   "Excel",
   "Tableau",
+  "dbt",
+  "DuckDB",
+  "Pydantic",
+  "Pandas / NumPy",
+  "MinIO",
+  "SSIS",
+  "GitHub Actions",
+  "AWS S3",
+  "Jira",
 ];
 
 export default function Home() {
@@ -175,8 +204,8 @@ export default function Home() {
             </div>
             <div className="dashboardCard">
               <span>Warehouse</span>
-              <strong>20+ Snowflake feeds</strong>
-              <p>Oracle and SSIS legacy feeds moved into business-facing schemas.</p>
+              <strong>15+ legacy jobs migrated</strong>
+              <p>SAS and SSIS workloads rebuilt for Risk and Marketing in Snowflake.</p>
             </div>
             <div className="dashboardCard">
               <span>Quality</span>
@@ -214,10 +243,11 @@ export default function Home() {
         </div>
         <div className="aboutBody">
           <p>
-            I am a data engineer focused on metadata-driven ingestion, Python-based Airflow DAGs,
-            Snowflake pipelines, PySpark jobs, Trino SQL views, and Great Expectations validation.
-            My work sits close to production: reducing manual setup, fixing recurring pipeline failures,
-            and making messy operational feeds reliable for reporting teams.
+            I build production Airflow and Snowflake pipelines for Risk and Marketing teams at
+            Credit One Bank. My focus is practical: faster feed setup, reliable releases, and data
+            quality checks that catch problems before reporting teams do. Outside work, I built
+            Shotcast, a soccer data platform with a tested DuckDB warehouse, nightly ingestion,
+            and openly evaluated forecasts. I am also pursuing an M.S. in Data Science at UC San Diego.
           </p>
           <div className="aboutCards" aria-label="Amir contact details">
             {aboutCards.map((item) => (
@@ -246,6 +276,11 @@ export default function Home() {
               <div>
                 <p className="stack">{job.stack}</p>
                 <p>{job.summary}</p>
+                {job.highlights.length > 0 && (
+                  <ul className="experienceHighlights">
+                    {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                )}
               </div>
             </article>
           ))}
@@ -269,6 +304,9 @@ export default function Home() {
                 <a href={project.href} rel="noreferrer" target="_blank">
                   {project.linkLabel}
                 </a>
+                {"liveHref" in project && project.liveHref && (
+                  <a href={project.liveHref} rel="noreferrer" target="_blank">Live site</a>
+                )}
               </div>
             </article>
           ))}
@@ -321,12 +359,13 @@ export default function Home() {
           <article className="educationCard">
             <div className="schoolMark asuMark">ASU</div>
             <div>
-              <h3>Arizona State University</h3>
+              <h3>Arizona State University, Polytechnic</h3>
               <p>BS Information Technology</p>
-              <span>Completed Aug 2025 / GPA 4.0 / New American Scholarship / Dean's List</span>
+              <span>Completed Aug 2025 / GPA 4.0 / New American Scholarship for Academic Excellence / Dean's List (6 semesters)</span>
             </div>
           </article>
         </div>
+        <p className="certification">AWS Academy Cloud Foundations</p>
       </section>
 
       <footer className="footer">
