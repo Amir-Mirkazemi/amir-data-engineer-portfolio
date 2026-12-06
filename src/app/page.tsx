@@ -153,8 +153,10 @@ export default function Home() {
       <section className="hero">
         <div className="heroCopy">
           <p className="eyebrow">Data engineer / UC San Diego M.S. candidate</p>
-          <h1>Amir <span>Mirkazemi</span></h1>
+          <h1><span className="givenName">Amir</span><span className="familyName">Mirkazemi<span className="namePeriod">.</span></span></h1>
+          <div className="heroBottom">
           <p className="heroSummary">Reliable pipelines.<br />Data people can build on.</p>
+          <div className="heroDetails">
           <p className="heroDescription">Data Engineer at Credit One Bank, building reliable data pipelines for Risk and Marketing. M.S. in Data Science candidate at UC San Diego.</p>
           <div className="heroActions" aria-label="Primary actions">
             <a className="primaryAction" href="mailto:amirkazemi@ucsd.edu">
@@ -166,6 +168,8 @@ export default function Home() {
             <a className="secondaryAction" href="/amir-mirkazemi-data-engineer-resume.pdf" target="_blank">
               Resume
             </a>
+          </div>
+          </div>
           </div>
         </div>
 
@@ -242,6 +246,7 @@ export default function Home() {
         <div className="sectionHeader">
           <h2>Selected projects</h2>
         </div>
+        <div className="workShowcase">
         <article className="featuredProject">
           <a className="featuredProjectImage" href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer" aria-label="Explore Shotcast live site">
             <img src="/portfolio-images/shotcast-product.jpg" alt="Shotcast's live interface with player shot maps, match coverage, and soccer analytics" />
@@ -283,6 +288,7 @@ export default function Home() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       <section className="section productionSection" aria-labelledby="production-title">
@@ -290,10 +296,13 @@ export default function Home() {
         <div className="productionList">
           {projects.filter((project) => project.href === "#work").map((project) => (
             <article className="productionItem" key={project.title}>
-              <div className="productionVisual"><img
-                src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/production-metadata-art.png" : "/portfolio-images/production-migration-art.png"}
-                alt={project.title === "Metadata Generator Airflow DAG" ? "Concept illustration of spreadsheet inputs becoming organized database records and validation checks" : "Concept illustration of legacy database storage migrating into a modern cloud data warehouse"}
-              /></div>
+              <figure className="productionFigure">
+                <div className="productionVisual"><img
+                  src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/airflow-official-graph.png" : "/portfolio-images/snowflake-official-architecture.png"}
+                  alt={project.title === "Metadata Generator Airflow DAG" ? "Public Apache Airflow documentation screenshot showing real task dependencies in DAG Graph View" : "Official Snowflake architecture image showing cloud services, compute warehouses, and database storage"}
+                /></div>
+                <figcaption><a href={project.title === "Metadata Generator Airflow DAG" ? "https://airflow.apache.org/docs/apache-airflow/stable/ui.html" : "https://docs.snowflake.com/en/user-guide/intro-key-concepts"} target="_blank" rel="noreferrer">{project.title === "Metadata Generator Airflow DAG" ? "Apache Airflow / Public UI example" : "Snowflake / Official architecture"}</a><span>Reference visual, not an internal system</span></figcaption>
+              </figure>
               <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
               <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
             </article>
