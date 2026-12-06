@@ -155,7 +155,7 @@ export default function Home() {
           <p className="eyebrow">Data engineer / UC San Diego M.S. candidate</p>
           <h1>Amir <span>Mirkazemi</span></h1>
           <p className="heroSummary">Reliable pipelines.<br />Data people can build on.</p>
-          <p className="heroDescription">Production data engineering at Credit One Bank. Building tested pipelines, useful tools, and Shotcast.</p>
+          <p className="heroDescription">Data Engineer at Credit One Bank, building reliable data pipelines for Risk and Marketing. M.S. in Data Science candidate at UC San Diego.</p>
           <div className="heroActions" aria-label="Primary actions">
             <a className="primaryAction" href="mailto:amirkazemi@ucsd.edu">
               Email me
@@ -169,12 +169,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="pipelineRail" aria-label="Shotcast data pipeline">
-          <span><small>Source</small>ESPN match data</span>
-          <span><small>Validate</small>Pydantic contracts</span>
-          <span><small>Transform</small>dbt + DuckDB</span>
-          <a href="https://shotcast.amirdata.com" target="_blank" rel="noreferrer"><small>Publish</small>Shotcast</a>
-        </div>
       </section>
 
       <section className="metricBand" aria-label="Portfolio highlights">
@@ -297,8 +291,8 @@ export default function Home() {
           {projects.filter((project) => project.href === "#work").map((project) => (
             <article className="productionItem" key={project.title}>
               <div className="productionVisual"><img
-                src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/production-metadata.svg" : "/portfolio-images/production-migration.svg"}
-                alt={project.title === "Metadata Generator Airflow DAG" ? "Illustrative metadata workflow: CSV and Excel inputs pass through an Airflow DAG to IDs, file patterns, and validation checks" : "Illustrative migration architecture: legacy SAS and SSIS jobs are orchestrated with Airflow and mapped to Snowflake business schemas"}
+                src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/production-metadata-art.png" : "/portfolio-images/production-migration-art.png"}
+                alt={project.title === "Metadata Generator Airflow DAG" ? "Concept illustration of spreadsheet inputs becoming organized database records and validation checks" : "Concept illustration of legacy database storage migrating into a modern cloud data warehouse"}
               /></div>
               <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
               <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
