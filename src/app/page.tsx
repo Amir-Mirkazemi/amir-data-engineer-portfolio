@@ -296,6 +296,10 @@ export default function Home() {
         <div className="productionList">
           {projects.filter((project) => project.href === "#work").map((project) => (
             <article className="productionItem" key={project.title}>
+              <div className="productionVisual"><img
+                src={project.title === "Metadata Generator Airflow DAG" ? "/portfolio-images/production-metadata.svg" : "/portfolio-images/production-migration.svg"}
+                alt={project.title === "Metadata Generator Airflow DAG" ? "Illustrative metadata workflow: CSV and Excel inputs pass through an Airflow DAG to IDs, file patterns, and validation checks" : "Illustrative migration architecture: legacy SAS and SSIS jobs are orchestrated with Airflow and mapped to Snowflake business schemas"}
+              /></div>
               <div><p className="eyebrow">Credit One Bank</p><h3>{project.title}</h3></div>
               <div><p>{project.detail.replace("Production work at Credit One Bank: turns", "Turns").replace("Production work at Credit One Bank: migrated", "Migrated")}</p><a href="#work">Related experience</a></div>
             </article>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 526" role="img" aria-labelledby="title desc">
+  <title id="title">Metadata generator workflow</title>
+  <desc id="desc">An illustrative Airflow workflow converts CSV and Excel inputs into feed metadata, unique IDs, file patterns and quality checks. Not a screenshot of internal bank systems.</desc>
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d3e4ec" stroke-width="1"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#00889c" stroke-width="2"/></marker></defs>
+  <rect width="1000" height="526" fill="#edf6fa"/><rect width="1000" height="526" fill="url(#grid)"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="42" y="53" fill="#007487" font-size="17">METADATA AUTOMATION</text><text x="42" y="96" fill="#172e3e" font-size="32" font-weight="600">One input. A configured feed.</text>
+    <g fill="none" stroke="#00889c" stroke-width="3" marker-end="url(#arrow)"><path d="M246 272H355"/><path d="M602 272H660V203H717"/><path d="M602 272H717"/><path d="M602 272H660V341H717"/></g>
+    <rect x="42" y="217" width="204" height="110" rx="8" fill="white" stroke="#afc8d5"/>
+    <path d="M66 240H93L107 254V299H66Z M93 240V254H107" fill="none" stroke="#00889c" stroke-width="2"/>
+    <text x="123" y="266" font-size="21" fill="#172e3e">CSV / Excel</text><text x="123" y="293" font-size="16" fill="#526b7a">Feed definition</text>
+    <rect x="355" y="208" width="247" height="128" rx="8" fill="#173d51"/>
+    <text x="383" y="244" font-size="15" fill="#7de6ef">APACHE AIRFLOW</text><text x="383" y="279" font-size="24" fill="white">Metadata generator</text><text x="383" y="308" font-size="16" fill="#c6dce7">Parse / map / configure</text>
+    <g fill="white" stroke="#afc8d5"><rect x="717" y="176" width="241" height="54" rx="6"/><rect x="717" y="245" width="241" height="54" rx="6"/><rect x="717" y="314" width="241" height="54" rx="6"/></g>
+    <g fill="#172e3e" font-size="19"><text x="738" y="210">PostgreSQL IDs</text><text x="738" y="279">File-pattern regex</text><text x="738" y="348">Validation checks</text></g>
+    <path d="M42 432H958" stroke="#bfdae5"/>
+    <text x="42" y="467" fill="#007487" font-size="22" font-weight="600">50 to 5 minutes</text><text x="273" y="467" fill="#526b7a" font-size="17">New-feed setup</text><text x="958" y="492" text-anchor="end" fill="#647c8b" font-size="13">ILLUSTRATIVE WORKFLOW</text>
+  </g>
+</svg>
